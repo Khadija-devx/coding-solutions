@@ -46,8 +46,8 @@ Output: [[1,2],[3,4]]
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 15.2 MB (beats 33.02%)  
-**Submitted:** 2026-11-30T05:53:15.618Z  
+**Memory:** 15.1 MB (beats 33.02%)  
+**Submitted:** 2026-11-30T15:32:47.510Z  
 
 ```cpp
 class Solution {
@@ -55,18 +55,16 @@ public:
     vector<vector<int>> matrixReshape(vector<vector<int>>& mat, int r, int c) {
         int m = mat.size();
         int n = mat[0].size();
-        
-        if (m * n != r * c) {
+
+        if (m * n != r * c)
             return mat;
-        }
-        
+
         vector<vector<int>> ans(r, vector<int>(c));
-        int total = m * n;
-        
-        for (int idx = 0; idx < total; idx++) {
-            ans[idx / c][idx % c] = mat[idx / n][idx % n];
+
+        for (int i = 0; i < m * n; i++) {
+            ans[i / c][i % c] = mat[i / n][i % n];
         }
-        
+
         return ans;
     }
 };
