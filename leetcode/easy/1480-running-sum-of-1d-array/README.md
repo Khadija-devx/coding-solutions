@@ -46,22 +46,23 @@ Output: [3,4,6,16,17]
 ## Solution
 
 **Language:** C++  
-**Runtime:** 2 ms (beats 4.86%)  
-**Memory:** 12.4 MB (beats 75.31%)  
-**Submitted:** 2026-11-30T05:43:07.200Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 12.5 MB (beats 42.17%)  
+**Submitted:** 2026-11-30T15:29:16.651Z  
 
 ```cpp
 class Solution {
 public:
     vector<int> runningSum(vector<int>& nums) {
-        int n = nums.size();
-        for(int i=1;i<n;i++){
-            nums[i]=nums[i]+
-            nums[i-1];
+        for (int i = 1; i < nums.size(); i++) {
+            nums[i] = nums[i] + nums[i - 1];
         }
+
         return nums;
     }
 };
+    
+
 ```
 
 ---
