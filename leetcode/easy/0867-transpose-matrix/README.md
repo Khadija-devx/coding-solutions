@@ -42,28 +42,27 @@ Output: [[1,4],[2,5],[3,6]]
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 15 MB (beats 50.33%)  
-**Submitted:** 2026-11-30T05:50:24.178Z  
+**Memory:** 14.9 MB (beats 76.96%)  
+**Submitted:** 2026-11-30T15:31:00.621Z  
 
 ```cpp
 class Solution {
 public:
     vector<vector<int>> transpose(vector<vector<int>>& matrix) {
-        int rows = matrix.size();
-        int cols = matrix[0].size();
-        
-        vector<vector<int>> ans(cols, vector<int>(rows, 0));
-        
-        for (int i = 0; i < rows; i++) {
-            for (int j = 0; j < cols; j++) {
+        int r = matrix.size();
+        int c = matrix[0].size();
+
+        vector<vector<int>> ans(c, vector<int>(r));
+
+        for (int i = 0; i < r; i++) {
+            for (int j = 0; j < c; j++) {
                 ans[j][i] = matrix[i][j];
             }
         }
-        
+
         return ans;
     }
 };
-    
 ```
 
 ---
