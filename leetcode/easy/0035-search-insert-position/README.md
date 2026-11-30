@@ -49,29 +49,20 @@ Output: 4
 
 **Language:** C++  
 **Runtime:** 0 ms (beats 100.00%)  
-**Memory:** 13.6 MB (beats 36.76%)  
-**Submitted:** 2026-11-30T05:54:48.890Z  
+**Memory:** 13.7 MB (beats 11.19%)  
+**Submitted:** 2026-11-30T15:34:47.836Z  
 
 ```cpp
 class Solution {
 public:
     int searchInsert(vector<int>& nums, int target) {
-      int left = 0;
-        int right = nums.size() - 1;
-        
-        while (left <= right) {
-            int mid = left + (right - left) / 2;
-            
-            if (nums[mid] == target) {
-                return mid;
-            } else if (nums[mid] < target) {
-                left = mid + 1;
-            } else {
-                right = mid - 1;
+        for (int i = 0; i < nums.size(); i++) {
+            if (nums[i] >= target) {
+                return i;
             }
         }
-        
-        return left;  
+
+        return nums.size();
     }
 };
 ```
